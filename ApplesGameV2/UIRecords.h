@@ -15,21 +15,26 @@ namespace Ryzharto_ApplesGame
 
 	struct UIRecords
 	{
-		sf::Text leaderboardHeaderText; // Переменная для заголовка таблицы рекордов
+		sf::Text HeaderText; // Переменная для заголовка таблицы рекордов
 		sf::Text leadertable; // Непосредственно таблица рекордов
-		sf::Text leaderboardBottomText; // Переменная для "подвала" таблицы рекордов
+		sf::Text BottomText; // Переменная для "подвала" таблицы рекордов
+		sf::Text HintText; // "Press Space to restart" hint text
+		sf::Sprite Background; // Background image for Records table 
 
-		Game game;
+		int TextGap = 36; // Gap between leaderboard text lines
 	};
 
 	// Функция инициализации Таблицы рекордов
 	void InitLeaderboard(UIRecords& uiRecords, const sf::Font& font);
 
 	// Функция обновления Таблицы рекордов
-	void UpdateLeaderboard(UIRecords& uiRecords, const struct Game& gameState);
+	void UpdateLeaderboard(const struct Game& game);
 
 	// Функция сортировки Таблицы рекордов
 	void SortLeaderboard(std::vector<Record>& records);
+
+	// Optimized Bubble sort function
+	void BubbleSortOptimized(std::vector<Record>& records);
 
 	// Функция отрисовки Таблицы рекордов
 	void DrawLeaderboard(UIRecords& uiRecords, sf::RenderWindow& window);

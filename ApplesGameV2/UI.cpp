@@ -17,7 +17,7 @@ namespace Ryzharto_ApplesGame
 		uiState.inputHintText.setFont(font);
 		uiState.inputHintText.setCharacterSize(24);
 		uiState.inputHintText.setFillColor(sf::Color::White);
-		uiState.inputHintText.setString("Use arrow keys to move, Space to restart, ESC to exit");
+		uiState.inputHintText.setString("Use arrow keys to move, ESC to exit");
 		sf::FloatRect inputHintTextBounds = uiState.inputHintText.getLocalBounds();
 		uiState.inputHintText.setPosition(SCREEN_WIDHT - 580.f, 10.f);
 

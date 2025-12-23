@@ -64,7 +64,7 @@ namespace Ryzharto_ApplesGame
 				game.gameMode |= static_cast<uint8_t>(GameModes::MODE_NO_ACCELERATION);
 				game.gameMode &= ~static_cast<uint8_t>(GameModes::MODE_WITH_ACCELERATION);
 			}
-			else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+			else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space) && game.gameMode & static_cast<uint8_t>(GameModes::MODE_DEFAULT | GameModes::MODE_50_APPLES | GameModes::MODE_RANDOM_APPLES))
 			{
 				game.isInMainMenu = false;
 				sf::sleep(sf::milliseconds(16)); // Небольшая задержка, чтобы избежать "дребезга" пробела
@@ -113,7 +113,6 @@ namespace Ryzharto_ApplesGame
 		assert(game.font.loadFromFile(RESOURCES_PATH + "Fonts/Roboto-Regular.ttf"));
 		
 		// Звуки
-
 		game.eatAppleBuffer.loadFromFile(RESOURCES_PATH + "AppleEat.wav"); // Звук, проигрываемый при съедении яблока
 		game.gameOverBuffer.loadFromFile(RESOURCES_PATH + "Death.wav"); // Звук, проигрываемый при проигрыше (GameOver)
 		game.gameFinishedBuffer.loadFromFile(RESOURCES_PATH + "tada-fanfare.wav"); // Звук, проигрываемый при выигрыше
@@ -141,6 +140,13 @@ namespace Ryzharto_ApplesGame
 		if (game.isInMainMenu)
 		{
 			ChangeGameMode(game);
+		}
+		else if (game.isInLeadertable)
+		{
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+			{
+				RestartGame(game);
+			}
 		}
 		else if (!game.isGameOver && !game.isGameFinished) // Пока игра не в состоянии GameOver или GameFinished, выполняем всю логику
 		{
@@ -236,6 +242,7 @@ namespace Ryzharto_ApplesGame
 		// Реализация перезапуска игры при проигрыше или выигрыше
 		game.isGameOver = false;
 		game.isGameFinished = false;
+		game.isInLeadertable = false;
 		game.GameOverCooldown = 3.f; // Время паузы перед стартом новой игры после проигрыша
 		game.GameOverCooldownTimeLeft = 0.f; // Время до конца паузы
 	}
@@ -272,7 +279,9 @@ namespace Ryzharto_ApplesGame
 
 		if (game.GameOverCooldownTimeLeft <= 0.f) // Когда пауза истечет, перезапускаем игру
 		{
-			RestartGame(game);
+			game.isGameOver = false;
+			game.isInLeadertable = true;
+			UpdateLeaderboard(game);
 		}
 	}
 
@@ -284,6 +293,10 @@ namespace Ryzharto_ApplesGame
 		{
 			DrawMainMenu(game.uiState, window); // Отрисовываем меню
 		}
+		else if (game.isInLeadertable)
+		{
+			DrawLeaderboard(game.uiRecords, window); // Выведем таблицу рекордов
+		}
 		else
 		{
 			window.draw(game.backgroundSprite);
@@ -292,16 +305,12 @@ namespace Ryzharto_ApplesGame
 			{
 				game.background.setFillColor(sf::Color::Red);
 				window.draw(game.background);
-				UpdateLeaderboard(game.uiRecords, game); // Обновим единожды данные таблицы рекордов
-				DrawLeaderboard(game.uiRecords, window); // Выведем таблицу рекордов
 			}
 
 			if (game.isGameFinished)
 			{
 				game.background.setFillColor(sf::Color::Green);
 				window.draw(game.background);
-				UpdateLeaderboard(game.uiRecords, game); // Обновим единожды данные таблицы рекордов
-				DrawLeaderboard(game.uiRecords, window); // Выведем таблицу рекордов
 			}
 
 			for (int i = 0; i < game.apples.size(); ++i) // Обновляем положение всех несъеденных яблок

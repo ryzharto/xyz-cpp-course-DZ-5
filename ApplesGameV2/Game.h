@@ -7,6 +7,7 @@
 #include "Obstacles.h"
 #include "UI.h"
 #include "UIRecords.h"
+#include <vector>
 
 namespace Ryzharto_ApplesGame
 {
@@ -33,6 +34,7 @@ namespace Ryzharto_ApplesGame
 		bool isGameFinished = false; // —осто€ние игры при победе - все €блоки собраны
 		bool isGamePaused = false; // Cосто€ние паузы
 		bool isInMainMenu = false; // —осто€ние "в главном меню" (выбор режима)
+		bool isInLeadertable = false; 
 		float GameOverCooldown = 5.f; // ¬рем€ паузы перед стартом новой игры после проигрыша
 		float GameOverCooldownTimeLeft = 0.f; // ¬рем€ до конца паузы
 
